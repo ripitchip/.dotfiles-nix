@@ -25,6 +25,7 @@
     ./opencloud-desktop.nix
     ./proton-vpn.nix
     ./protonmail.nix
+    ./ratune.nix
     ./screenshot.nix
     ./sdrpp.nix
     ./shell.nix
