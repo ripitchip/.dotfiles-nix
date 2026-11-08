@@ -9,7 +9,7 @@
   options.my.libreoffice.enable = lib.mkEnableOption "LibreOffice";
 
   config = lib.mkIf config.my.libreoffice.enable {
-    home.packages = [ pkgs.libreoffice-fresh ];
+    home.packages = [ pkgs.libreoffice ];
 
     home.persistence.${osConfig.my.impermanence.persistPath}.directories = [
       ".config/libreoffice" # settings, recent documents, autocorrect/autotext
