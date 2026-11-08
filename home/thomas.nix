@@ -83,6 +83,14 @@
     tree
     unrar
     unzip
+
+    # DNS / network troubleshooting
+    dnsutils # dig, nslookup, host
+    whois
+    mtr
+    traceroute
+    nmap
+    bind # named-checkconf, rndc, ...
   ];
 
   programs.home-manager.enable = true;
