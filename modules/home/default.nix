@@ -14,6 +14,7 @@
     ./git
     ./helium.nix
     ./impermanence.nix
+    ./jan.nix
     ./jellyfin.nix
     ./kubernetes.nix
     ./neovim.nix
