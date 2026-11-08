@@ -27,6 +27,12 @@
         bindkey -M viins '^K' kill-line '^U' backward-kill-line '^W' backward-kill-word
         bindkey -M viins '^[b' backward-word '^[f' forward-word
 
+        # Ctrl+Left/Right (kitty/xterm send ESC [ 1 ; 5 D/C): without these,
+        # the leading Esc switches viins -> vicmd ("vim mode") and the rest
+        # of the sequence gets replayed as vi commands, deleting text.
+        bindkey -M viins '^[[1;5C' forward-word '^[[1;5D' backward-word
+        bindkey -M vicmd '^[[1;5C' forward-word '^[[1;5D' backward-word
+
         autoload -Uz edit-command-line
         zle -N edit-command-line
         bindkey '^X^E' edit-command-line
