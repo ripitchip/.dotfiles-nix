@@ -31,6 +31,7 @@
     ./shell.nix
     ./signal.nix
     ./sonora.nix
+    ./subtui.nix
     ./termsonic.nix
     ./vscode.nix
     ./zen-browser.nix

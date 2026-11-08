@@ -37,6 +37,7 @@
     jan.enable = config.my.desktop.enable;
     sdrpp.enable = osConfig.my.sdr.enable;
     ratune.enable = osConfig.my.audio.enable;
+    subtui.enable = osConfig.my.audio.enable;
     termsonic.enable = osConfig.my.audio.enable;
     vscode.enable = config.my.desktop.enable;
     zen-browser.enable = config.my.desktop.enable;
