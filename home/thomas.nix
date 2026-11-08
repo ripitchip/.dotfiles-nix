@@ -43,6 +43,7 @@
     zen-browser.enable = config.my.desktop.enable;
     helium.enable = config.my.desktop.enable;
     jellyfin.enable = config.my.desktop.enable;
+    libreoffice.enable = config.my.desktop.enable;
     minecraft.enable = config.my.desktop.enable;
     android-studio.enable = config.my.desktop.enable;
     flutter.enable = config.my.desktop.enable;

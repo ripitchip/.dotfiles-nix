@@ -17,6 +17,7 @@
     ./jan.nix
     ./jellyfin.nix
     ./kubernetes.nix
+    ./libreoffice.nix
     ./minecraft.nix
     ./neovim.nix
     ./nemo.nix
