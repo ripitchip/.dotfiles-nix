@@ -36,6 +36,7 @@
     ./sonora.nix
     ./subtui.nix
     ./termsonic.nix
+    ./vdirsyncer.nix
     ./vscode.nix
     ./zen-browser.nix
     ./zellij.nix

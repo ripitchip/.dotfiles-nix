@@ -49,6 +49,7 @@
     minecraft.enable = config.my.desktop.enable;
     android-studio.enable = config.my.desktop.enable;
     flutter.enable = config.my.desktop.enable;
+    vdirsyncer.enable = true;
   };
 
   # Password in the oo7 keyring, unlocked at login:
