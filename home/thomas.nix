@@ -107,11 +107,15 @@
                # for bridge-networked containers (iptables disabled - see its
                # Dockerfile), which kind needs and kolla-build (network_mode=host)
                # doesn't. The host's own Docker already works fine for this.
+    jq
     p7zip # 7z
+    python3
     ripgrep
     tree
     unrar
     unzip
+    usbimager
+    yq-go # yq, see https://github.com/mikefarah/yq
 
     # DNS / network troubleshooting
     dnsutils # dig, nslookup, host

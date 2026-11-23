@@ -38,7 +38,10 @@ in
         isNormalUser = true;
         uid = 1000;
         description = cfg.fullName;
-        extraGroups = [ "wheel" ];
+        extraGroups = [
+          "wheel"
+          "disk"
+        ];
         shell = pkgs.zsh;
         hashedPasswordFile = config.sops.secrets.password.path;
       };
