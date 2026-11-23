@@ -20,5 +20,6 @@
     ./sdr.nix
     ./secrets.nix
     ./steam.nix
+    ./wireguard.nix
   ];
 }

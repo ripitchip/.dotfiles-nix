@@ -19,6 +19,7 @@
     printing.enable = true;
     sdr.enable = true;
     steam.enable = true;
+    wireguard.enable = true;
   };
 
   # Set to the NixOS release at install time, then never change it

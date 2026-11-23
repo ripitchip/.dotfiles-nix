@@ -1,9 +1,11 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 {
   networking = {
     networkmanager.enable = true;
     firewall.enable = true;
   };
+
+  environment.systemPackages = [ pkgs.wireguard-tools ];
 
   users.users.${config.my.user.name}.extraGroups = [ "networkmanager" ];
 
