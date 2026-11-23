@@ -84,6 +84,10 @@ in
           directory = ".gnupg";
           mode = "0700";
         }
+        {
+          directory = ".config/openstack";
+          mode = "0700";
+        }
 
         "desktop"
         "documents"

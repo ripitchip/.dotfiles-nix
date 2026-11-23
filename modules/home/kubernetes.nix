@@ -18,6 +18,12 @@
 
     programs.k9s.enable = true;
 
+    # homelab = the CAPI/CAPO cluster on openstack-lab, see
+    # my.homelabKubeconfig.enable (modules/nixos/homelab-kubeconfig.nix) -
+    # merged alongside the default kubeconfig so `kubectl --context ...`
+    # can reach it without manually re-fetching via clusterctl.
+    home.sessionVariables.KUBECONFIG = "$HOME/.kube/config:$HOME/.kube/homelab.yaml";
+
     home.persistence.${osConfig.my.impermanence.persistPath}.directories = [
       # kubeconfig holds cluster credentials
       {

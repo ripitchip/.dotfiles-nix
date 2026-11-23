@@ -10,10 +10,12 @@
     ./bluetooth.nix
     ./desktop.nix
     ./docker.nix
+    ./homelab-kubeconfig.nix
     ./impermanence.nix
     ./laptop.nix
     ./libvirt.nix
     ./nvidia.nix
+    ./openstack-clouds.nix
     ./printing.nix
     ./sdr.nix
     ./secrets.nix

@@ -15,6 +15,8 @@
     "id_ed25519"
     "id_rsa"
   ];
+  my.openstackClouds.enable = true;
+  my.homelabKubeconfig.enable = true;
 
   home-manager.users.${config.my.user.name} = ../home/thomas.nix;
 

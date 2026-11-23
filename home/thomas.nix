@@ -53,6 +53,26 @@
     vdirsyncer.enable = true;
   };
 
+  # node00, node01: see my.secrets.sshKeys
+  programs.ssh.settings."node00" = {
+    HostName = "10.0.50.20";
+    User = "administrator";
+    IdentityFile = "~/.ssh/id_rsa";
+    IdentitiesOnly = true;
+  };
+  programs.ssh.settings."node01" = {
+    HostName = "10.0.50.21";
+    User = "administrator";
+    IdentityFile = "~/.ssh/id_rsa";
+    IdentitiesOnly = true;
+  };
+  programs.ssh.settings."ctrl00" = {
+    HostName = "10.0.50.10";
+    User = "administrator";
+    IdentityFile = "~/.ssh/id_rsa";
+    IdentitiesOnly = true;
+  };
+
   # Password in the oo7 keyring, unlocked at login:
   #   oo7-cli store 'SFR mail' service=mail account=sfr
   accounts.email.accounts.sfr = {
@@ -81,6 +101,12 @@
   home.packages = with pkgs; [
     fastfetch
     openssl
+    openstackclient # `openstack` CLI, see my.openstackClouds.enable (clouds.yaml)
+    kind       # Cluster API management cluster - run here, not in the openstack-lab
+    clusterctl # devcontainer: its nested Docker-in-Docker has no working NAT/DNS
+               # for bridge-networked containers (iptables disabled - see its
+               # Dockerfile), which kind needs and kolla-build (network_mode=host)
+               # doesn't. The host's own Docker already works fine for this.
     p7zip # 7z
     ripgrep
     tree
