@@ -33,6 +33,11 @@
         bindkey -M viins '^[[1;5C' forward-word '^[[1;5D' backward-word
         bindkey -M vicmd '^[[1;5C' forward-word '^[[1;5D' backward-word
 
+        # Up/Down: filter history by what's already typed (like bash),
+        # instead of zsh's default of just stepping through every entry.
+        bindkey -M viins '^[[A' history-beginning-search-backward '^[[B' history-beginning-search-forward
+        bindkey -M vicmd '^[[A' history-beginning-search-backward '^[[B' history-beginning-search-forward
+
         autoload -Uz edit-command-line
         zle -N edit-command-line
         bindkey '^X^E' edit-command-line
