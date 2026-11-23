@@ -24,6 +24,7 @@
     ./nemo.nix
     ./nocturne.nix
     ./obs.nix
+    ./okular.nix
     ./opencloud-desktop.nix
     ./proton-vpn.nix
     ./protonmail.nix

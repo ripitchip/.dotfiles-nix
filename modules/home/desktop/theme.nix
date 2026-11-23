@@ -42,5 +42,12 @@
         "file://${pictures}"
       ];
     };
+
+    # Qt apps (Okular, ...): follow the same GTK3 dark theme and icon theme
+    # instead of defaulting to a light Qt style
+    qt = {
+      enable = true;
+      platformTheme.name = "gtk3";
+    };
   };
 }
