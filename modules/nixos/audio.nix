@@ -35,7 +35,11 @@
       };
     };
 
-    # TUI mixer talking to PipeWire directly
-    environment.systemPackages = [ pkgs.wiremix ];
+    environment.systemPackages = [
+      # TUI mixer talking to PipeWire directly
+      pkgs.wiremix
+      # alsamixer/aplay for debugging the hardware mixer below PipeWire
+      pkgs.alsa-utils
+    ];
   };
 }
