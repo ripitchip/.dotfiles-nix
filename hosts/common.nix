@@ -12,8 +12,8 @@
 
   # Private keys from secrets/secrets.yaml, same on every host
   my.secrets.sshKeys = [
+    "id_ed25519"
     "id_rsa"
-    "id_rsa_2"
   ];
 
   home-manager.users.${config.my.user.name} = ../home/thomas.nix;
