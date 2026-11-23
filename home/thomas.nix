@@ -23,6 +23,7 @@
     firefox.enable = config.my.desktop.enable;
     screenshot.enable = config.my.desktop.enable;
     bitwarden.enable = config.my.desktop.enable;
+    claude-code.enable = true;
     claude-desktop.enable = config.my.desktop.enable;
     protonmail.enable = config.my.desktop.enable;
     signal.enable = config.my.desktop.enable;
@@ -75,7 +76,6 @@
   };
 
   home.packages = with pkgs; [
-    claude-code
     fastfetch
     openssl
     p7zip # 7z

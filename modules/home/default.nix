@@ -6,6 +6,7 @@
     ./android-messages.nix
     ./android-studio.nix
     ./bitwarden.nix
+    ./claude-code.nix
     ./claude-desktop.nix
     ./desktop
     ./element.nix
