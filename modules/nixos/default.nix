@@ -12,6 +12,7 @@
     ./docker.nix
     ./impermanence.nix
     ./laptop.nix
+    ./libvirt.nix
     ./nvidia.nix
     ./printing.nix
     ./sdr.nix

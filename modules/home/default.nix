@@ -5,6 +5,7 @@
     ./aerc.nix
     ./android-messages.nix
     ./android-studio.nix
+    ./ansible.nix
     ./bitwarden.nix
     ./claude-code.nix
     ./claude-desktop.nix

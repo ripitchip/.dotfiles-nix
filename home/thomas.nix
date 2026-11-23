@@ -10,6 +10,7 @@
   my = {
     shell.enable = true;
     aerc.enable = true;
+    ansible.enable = osConfig.my.libvirt.enable;
     neovim.enable = true;
     zellij.enable = config.my.desktop.enable;
     kubernetes.enable = true;

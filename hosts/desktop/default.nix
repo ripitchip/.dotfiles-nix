@@ -14,6 +14,7 @@
     desktop.enable = true;
     docker.enable = true;
     impermanence.enable = true;
+    libvirt.enable = true;
     nvidia.enable = true;
     printing.enable = true;
     sdr.enable = true;
