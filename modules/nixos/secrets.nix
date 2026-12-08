@@ -39,6 +39,19 @@ in
       secrets = {
         # Hash for the user and root (`mkpasswd -m yescrypt`), see core/users.nix
         password.neededForUsers = true;
+
+        # `pi.litellm-api-key` / `pi.exa-key` from secrets/secrets.yaml, read
+        # by modules/home/pi.nix as LITELLM_API_KEY (the litellm provider
+        # extension, modules/home/pi/providers.ts) and EXA_API_KEY
+        # (pi-web-access's native Exa search).
+        "pi/litellm-api-key" = {
+          owner = user;
+          mode = "0400";
+        };
+        "pi/exa-key" = {
+          owner = user;
+          mode = "0400";
+        };
       }
       // lib.listToAttrs (
         lib.concatMap (

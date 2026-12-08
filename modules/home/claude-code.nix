@@ -50,15 +50,14 @@
         # engine, AppRole). Lives in a subdirectory of a larger plugin
         # monorepo, so only that subdirectory is linked; the rest of the
         # repo (which also ships hook-executing plugins) is left out.
-        openbao =
-          "${
-            pkgs.fetchFromGitHub {
-              owner = "dryvist";
-              repo = "claude-code-plugins";
-              rev = "389e20791f3f336bfc8149736fdd152c21fc71af";
-              sha256 = "03r1qpq4bzv89daj1san8yicvyzp1yf00nwpxjdap1yva59faihj";
-            }
-          }/openbao";
+        openbao = "${
+          pkgs.fetchFromGitHub {
+            owner = "dryvist";
+            repo = "claude-code-plugins";
+            rev = "389e20791f3f336bfc8149736fdd152c21fc71af";
+            sha256 = "03r1qpq4bzv89daj1san8yicvyzp1yf00nwpxjdap1yva59faihj";
+          }
+        }/openbao";
       };
 
       # Registers the marketplace (without installing everything in it) so
