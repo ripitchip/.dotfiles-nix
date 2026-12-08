@@ -40,6 +40,14 @@ in
         # Hash for the user and root (`mkpasswd -m yescrypt`), see core/users.nix
         password.neededForUsers = true;
 
+        # `vault.token` from secrets/secrets.yaml, exported as VAULT_TOKEN by
+        # modules/home/vault.nix (my.vault, a home-manager option this module
+        # can't see). mode 0400: read by `cat` in the shell, not at login.
+        "vault/token" = {
+          owner = user;
+          mode = "0400";
+        };
+
         # `pi.litellm-api-key` / `pi.exa-key` from secrets/secrets.yaml, read
         # by modules/home/pi.nix as LITELLM_API_KEY (the litellm provider
         # extension, modules/home/pi/providers.ts) and EXA_API_KEY
