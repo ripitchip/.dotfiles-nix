@@ -14,6 +14,8 @@
       kubectx # also provides kubens
       kubernetes-helm
       talosctl
+      openshift # `oc` CLI
+      kube-bench # CIS Kubernetes Benchmark checks
     ];
 
     programs.k9s.enable = true;
