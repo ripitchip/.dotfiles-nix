@@ -13,10 +13,26 @@ secrets/secrets.yaml      secrets chiffrés (sops), voir .sops.yaml
 hosts/<host>/             spécifique à la machine (matériel, hostname, features, stateVersion)
 modules/nixos/            modules système (boot, nix, desktop, réseau, users, persistance, ...)
 modules/home/             modules home-manager (shell, git, neovim, apps, ...)
-home/                     profil home-manager de chaque utilisateur
+home/common.nix           profil home-manager commun à toutes les machines
+home/<user>.nix           profil d'un utilisateur : common.nix + les overlays hosts/<host>/home.nix
+hosts/<host>/home.nix     ajouts home-manager propres à une machine (options my.*, programmes, variables)
 ```
 
 Machines : `laptop` (ASUS ROG Flow X13), `desktop` (PC fixe, NVIDIA + iGPU Intel).
+
+## Agents IA
+
+Trois CLI d'agents cohabitent, chacun avec son propre état persisté :
+
+| Module | Commande | État (persisté) |
+| --- | --- | --- |
+| `modules/home/claude-code.nix` | `claude` | `~/.claude` (plugins pinnés dans Nix) |
+| `modules/home/pi.nix` | `pi` | `~/.pi/agent` (`PI_CODING_AGENT_DIR`) |
+| `modules/home/codex.nix` | `codex` | `~/.codex` (`CODEX_HOME` : `config.toml`, `auth.json`, sessions) |
+
+`pi` et `codex` se connectent chacun de leur côté (`pi` via le provider
+litellm de `modules/home/pi/providers.ts`, `codex login` pour Codex) : rien
+n'est partagé entre les deux, et leurs secrets restent hors du store Nix.
 
 ## Utilisation
 
@@ -32,10 +48,12 @@ nix flake check                                        # vérifier que tout éva
 
 Chaque module déclare ses options sous `my.*`. Les modules `core/` sont
 toujours actifs ; les autres s'activent par machine dans `hosts/<host>/default.nix`
-(`my.audio.enable = true;`, ...) ou par utilisateur dans `home/<user>.nix`.
+(`my.audio.enable = true;`, ...) ou par utilisateur dans `home/common.nix`.
+Les modules sans option d'activation (`packages.nix`, `ssh.nix`, `kind.nix`,
+`openstack.nix`, `impermanence.nix`) s'appliquent à toutes les machines.
 
 Pour changer une app home-manager sur une seule machine, dans
-`hosts/<host>/default.nix` :
+`hosts/<host>/home.nix` :
 
 ```nix
 home-manager.users.thomas.my.signal.enable = lib.mkForce false;
