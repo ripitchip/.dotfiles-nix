@@ -77,6 +77,10 @@ in
         ".claude"
 
         {
+          directory = ".config/BambuStudio";
+          mode = "0700";
+        }
+        {
           directory = ".ssh";
           mode = "0700";
         }
