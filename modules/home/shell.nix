@@ -12,7 +12,11 @@
       # Vi mode: Esc switches to command mode (Starship shows ❮)
       defaultKeymap = "viins";
       # No terminal bell on failed completion, bad history search, ...
-      setOptions = [ "NO_BEEP" ];
+      # interactivecomments: allow '#' comments in the interactive shell
+      setOptions = [
+        "NO_BEEP"
+        "INTERACTIVE_COMMENTS"
+      ];
 
       # Ctrl+X Ctrl+E: edit the command line in $EDITOR (nvim), `:wq` to return
       initContent = ''
@@ -58,7 +62,10 @@
     # Each of these hooks into zsh automatically
     programs.fzf.enable = true;
 
-    # Default Starship prompt
+    # Default Starship prompt, minus the openstack module (shows OS_CLOUD,
+    # set in modules/home/openstack.nix for the `openstack` CLI default,
+    # as noise)
     programs.starship.enable = true;
+    programs.starship.settings.openstack.disabled = true;
   };
 }

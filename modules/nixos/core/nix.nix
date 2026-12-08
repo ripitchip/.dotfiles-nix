@@ -2,7 +2,8 @@
   nixpkgs.config.allowUnfree = true;
 
   nixpkgs.overlays = [
-    (final: prev:
+    (
+      final: prev:
       let
         # Same extraction nixpkgs' own jan package.nix does, to rebuild the
         # .desktop file and icons below
