@@ -9,7 +9,7 @@
     ./audio.nix
     ./bluetooth.nix
     ./desktop.nix
-    ./docker.nix
+    ./podman.nix
     ./homelab-kubeconfig.nix
     ./impermanence.nix
     ./laptop.nix

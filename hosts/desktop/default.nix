@@ -12,10 +12,10 @@
     audio.enable = true;
     bluetooth.enable = true;
     desktop.enable = true;
-    docker.enable = true;
     impermanence.enable = true;
     libvirt.enable = true;
     nvidia.enable = true;
+    podman.enable = true;
     printing.enable = true;
     sdr.enable = true;
     steam.enable = true;
